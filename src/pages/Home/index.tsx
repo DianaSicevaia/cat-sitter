@@ -1,7 +1,27 @@
-import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
+import { useLocation } from "react-router";
+import { Hero } from "../../widgets/landing/Hero";
+import { Services } from "../../widgets/landing/Services";
+import { HowItWorks } from "../../widgets/landing/HowItWorks";
+import { Reviews } from "../../widgets/landing/Reviews";
+import { CallToAction } from "../../widgets/landing/CallToAction";
 
 export const Home = () => {
-    const { t } = useTranslation();
+    const { hash } = useLocation();
 
-    return <h1>{t("home")}</h1>;
+    // react-router doesn't scroll to hash when changing pages, so we need to do it manually
+    useEffect(() => {
+        if (!hash) return;
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    }, [hash]);
+
+    return (
+        <main>
+            <Hero />
+            <Services />
+            <HowItWorks />
+            <Reviews />
+            <CallToAction />
+        </main>
+    );
 };

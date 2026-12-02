@@ -28,5 +28,172 @@
     "price_per_day": "Preț pe zi",
     "days_range": "Intervalul de zile",
     "included": "inclus",
-    "day": "zi"
+    "day": "zi",
+    "landing": {
+        "brand": "CatSputnik",
+        "nav": {
+            "services": "Servicii",
+            "how": "Cum funcționează",
+            "reviews": "Recenzii",
+            "contacts": "Contacte"
+        },
+        "hero": {
+            "title_1": "CatSputnik — liniștea ta",
+            "title_2": "cât timp lipsești!",
+            "subtitle": "Încredințează grija animalului tău unor pet-sitteri profesioniști cât ești plecat. Facem totul ca pisica ta să se simtă ca acasă!",
+            "cta": "Trimite o cerere"
+        },
+        "services": {
+            "title": "Serviciile noastre",
+            "feeding": {
+                "title": "Hrănire și îngrijire",
+                "text": "Mâncare proaspătă, litieră curată și multă afecțiune în fiecare zi"
+            },
+            "games": {
+                "title": "Jocuri și distracție",
+                "text": "Joacă activă și companie, ca pisica să nu se plictisească"
+            },
+            "reports": {
+                "title": "Rapoarte foto și video",
+                "text": "Fotografii și video zilnice cu animalul tău direct în messenger"
+            },
+            "vet": {
+                "title": "Control veterinar",
+                "text": "Urmărim sănătatea și, la nevoie, mergem la veterinar"
+            }
+        },
+        "how": {
+            "title": "Cum funcționează",
+            "subtitle": "Trei pași simpli spre liniștea ta",
+            "step1": {
+                "title": "Trimite o cerere",
+                "text": "Completează formularul de pe site sau sună-ne. Povestește-ne despre pisica ta, obiceiurile și particularitățile ei."
+            },
+            "step2": {
+                "title": "Cunoaște pet-sitterul",
+                "text": "Alegem pet-sitterul ideal și organizăm o întâlnire, ca atât tu, cât și pisica să fiți liniștiți."
+            },
+            "step3": {
+                "title": "Grijă și rapoarte",
+                "text": "Pet-sitterul are grijă de animalul tău și trimite zilnic rapoarte foto și video. Ești mereu la curent!"
+            }
+        },
+        "reviews": {
+            "title": "Recenziile clienților",
+            "subtitle": "Sute de stăpâni fericiți de pisici ne au încredere",
+            "r1": {
+                "name": "Ana K.",
+                "text": "Am plecat în vacanță pentru două săptămâni și nu ne-am făcut griji deloc! Am primit poze zilnic, iar Barsik a fost fericit. Recomand tuturor!"
+            },
+            "r2": {
+                "name": "Mihail S.",
+                "text": "Serviciu excelent! Pet-sitterul a găsit o cale spre motanul nostru capricios Persik. Acum doar CatSputnik!"
+            },
+            "r3": {
+                "name": "Elena V.",
+                "text": "Abordare profesionistă și atenție la detalii. Pisica Musya chiar a dus dorul pet-sitterului! Mulțumim mult!"
+            }
+        },
+        "cta": {
+            "title": "Gata să ne încredințezi pisica?",
+            "subtitle": "Trimite o cerere acum și primește o consultație gratuită. Prima vizită este cadou!",
+            "request": "Trimite o cerere",
+            "call": "Sună-ne",
+            "verified": "Pet-sitteri verificați",
+            "available": "Disponibili 24/7",
+            "city": "În tot orașul"
+        },
+        "footer": {
+            "tagline": "Grijă pentru pisica ta când nu ești alături",
+            "services": "Servicii",
+            "company": "Companie",
+            "contacts": "Contacte",
+            "about": "Despre noi",
+            "sitters": "Pet-sitterii noștri",
+            "city": "Chișinău, Moldova",
+            "rights": "Toate drepturile rezervate.",
+            "privacy": "Politica de confidențialitate",
+            "terms": "Termeni de utilizare"
+        }
+    },
+    "about": {
+        "nav": "Despre noi",
+        "eyebrow": "Despre noi",
+        "title": "O echipă mică cu un scop mare",
+        "lead": "Suntem patru și locuim în Chișinău. Vrem ca serviciul de pet-sitting pentru pisici să devină la fel de obișnuit și de clar ca un hotel pentru câini, ca fiecare stăpân de pisică să poată pleca liniștit, știind că animalul său e pe mâini bune.",
+        "facts": {
+            "team": {
+                "value": "4",
+                "label": "oameni în echipă"
+            },
+            "city": {
+                "value": "Chișinău",
+                "label": "lucrăm în tot orașul"
+            },
+            "home": {
+                "value": "Acasă",
+                "label": "pisica rămâne în mediul ei obișnuit"
+            }
+        },
+        "why": {
+            "title": "De ce am început",
+            "p1": "Hoteluri și centre de cazare pentru câini sunt multe. Dar să aibă cineva grijă de o pisică în siguranță — practic nu are cine.",
+            "p2": "De cele mai multe ori rămân hotelurile mixte, unde câinii și pisicile stau alături. Pentru o pisică asta e aproape mereu stres: mirosuri străine, lătrat, un spațiu necunoscut. Am auzit prea multe povești triste despre pisici care au fugit sau au fost grav rănite.",
+            "p3": "Credem că nu ar trebui să fie așa. Pisica e un animal de casă în sensul propriu: cel mai bine îi este acasă. De aceea venim noi la ea, nu o luăm de acolo."
+        },
+        "values": {
+            "title": "La ce ținem",
+            "subtitle": "Fiecare vizită se construiește în jurul a patru lucruri simple",
+            "health": {
+                "title": "Sănătate",
+                "text": "Urmărim apetitul, apa, litiera și starea generală. Observăm schimbările, te anunțăm imediat și, la nevoie, mergem la veterinar."
+            },
+            "safety": {
+                "title": "Siguranță",
+                "text": "Pisica rămâne acasă, fără contact cu alte animale. Verificăm ferestrele și ușile, ca nimeni să nu fugă."
+            },
+            "comfort": {
+                "title": "Confort psihologic",
+                "text": "Fără mutări și mirosuri străine. Respectăm caracterul pisicii: ne jucăm cu cele sociabile și le lăsăm timp celor timide."
+            },
+            "routine": {
+                "title": "Rutina obișnuită",
+                "text": "Hrănim după programul tău, cu aceeași mâncare și din aceleași boluri. Pentru pisică totul rămâne la fel, doar că alături e alt om."
+            }
+        },
+        "location": {
+            "title": "Suntem în Chișinău",
+            "text": "Lucrăm în Chișinău, Moldova, și venim la tine acasă în orice sector al orașului."
+        }
+    },
+    "requestForm": {
+        "title": "Trimite o cerere",
+        "subtitle": "Completează formularul, iar noi te contactăm pentru a discuta detaliile și a alege un pet-sitter.",
+        "name": "Nume",
+        "name_ph": "Cum să ne adresăm",
+        "phone": "Număr de telefon",
+        "phone_ph": "+373 69 000 000",
+        "other": "Altă metodă de contact",
+        "optional": "opțional",
+        "methods": {
+            "email": "Email",
+            "telegram": "Telegram",
+            "whatsapp": "WhatsApp",
+            "viber": "Viber"
+        },
+        "other_ph": {
+            "email": "name@example.com",
+            "telegram": "@username",
+            "whatsapp": "+373 69 000 000",
+            "viber": "+373 69 000 000"
+        },
+        "comment": "Ce ar trebui să știm din timp",
+        "comment_ph": "Câte pisici, vârsta lor, perioada în care pleci, particularități de caracter sau sănătate…",
+        "submit": "Trimite cererea",
+        "sending": "Se trimite…",
+        "error": "Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne.",
+        "success_title": "Mulțumim!",
+        "success_text": "Am primit cererea ta și te vom contacta în curând.",
+        "close": "Închide"
+    }
 }

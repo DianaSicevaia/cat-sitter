@@ -5,6 +5,12 @@ export default {
         extend: {
             colors: {
                 colorAccent: "#D4916E",
+                cream: "#F3EBE2",
+                ink: "#1C1B1A",
+            },
+            fontFamily: {
+                sans: ['"Inter Variable"', "sans-serif"],
+                serif: ['"Playfair Display"', "serif"],
             },
         },
     },

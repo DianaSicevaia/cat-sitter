@@ -1,93 +1,135 @@
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setCurrency } from "../../store/slices/currencySlice";
 import { useTranslation } from "react-i18next";
+import { Link, NavLink } from "react-router";
+import { Banknote, ChevronDown, Globe, Menu, X } from "lucide-react";
+import { setCurrency } from "../../store/slices/currencySlice";
 import { saveLanguage } from "../../shared/lib/localStorage";
-import { Link } from "react-router";
+import { Logo } from "../../shared/ui/Logo";
 import type { RootState } from "../../store";
-import { Banknote, Globe } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+type Lang = "en" | "ru" | "ro";
+type Currency = "MDL" | "USD" | "EUR";
+
+const SECTIONS = ["services", "how", "reviews", "contacts"] as const;
+
+interface PillSelectProps {
+    Icon: LucideIcon;
+    label: string;
+    value: string;
+    options: readonly string[];
+    onChange: (value: string) => void;
+}
+
+const PillSelect = ({ Icon, label, value, options, onChange }: PillSelectProps) => (
+    <label className="relative flex h-7 items-center gap-1.5 rounded-md border border-stone-300 px-2 text-xs font-medium text-stone-700 transition hover:border-colorAccent">
+        <Icon className="size-3.5 text-colorAccent" />
+        <span>{label}</span>
+        <ChevronDown className="size-3 text-stone-400" />
+        <select
+            className="absolute inset-0 cursor-pointer opacity-0"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+        >
+            {options.map((option) => (
+                <option key={option} value={option}>
+                    {option.toUpperCase()}
+                </option>
+            ))}
+        </select>
+    </label>
+);
 
 export const Navbar = () => {
     const dispatch = useDispatch();
     const { i18n, t } = useTranslation();
     const currency = useSelector((state: RootState) => state.currency.current);
+    const [open, setOpen] = useState(false);
 
-    const changeLang = (lng: "en" | "ru" | "ro") => {
+    const changeLang = (lng: Lang) => {
         i18n.changeLanguage(lng);
         saveLanguage(lng);
     };
 
-    return (
-        <div className="flex items-center justify-end border border-stone-200 px-4 py-2">
-            {/* Navigation */}
-            <div style={{ display: "flex", gap: 15 }}>
-                <Link to="/">{t("home")}</Link>
-                <Link to="/pricing">{t("pricing")}</Link>
-            </div>
+    const linkClass = "text-sm text-ink transition hover:text-colorAccent";
 
-            {/* Divider */}
-            <div className="mx-5 h-7 w-px bg-stone-300" />
+    const links = (
+        <>
+            {SECTIONS.map((section) => (
+                <Link
+                    key={section}
+                    to={{ pathname: "/", hash: `#${section}` }}
+                    className={linkClass}
+                    onClick={() => setOpen(false)}
+                >
+                    {t(`landing.nav.${section}`)}
+                </Link>
+            ))}
+            <NavLink
+                to="/about"
+                className={({ isActive }) => `${linkClass} ${isActive ? "text-colorAccent" : ""}`}
+                onClick={() => setOpen(false)}
+            >
+                {t("about.nav")}
+            </NavLink>
+            <NavLink
+                to="/pricing"
+                className={({ isActive }) => `${linkClass} ${isActive ? "text-colorAccent" : ""}`}
+                onClick={() => setOpen(false)}
+            >
+                {t("pricing")}
+            </NavLink>
+        </>
+    );
 
-            <div className="flex">
-                <div className="relative flex items-center gap-3 rounded-lg border border-stone-400 px-3 py-2 hover:border-orange-300 hover:bg-orange-50/40">
-                    <Banknote className="size-5 text-colorAccent" />
-                    <span className="font-semibold">{currency.toUpperCase()}</span>
-                    <select
-                        className="absolute inset-0 cursor-pointer opacity-0"
-                        value={currency}
-                        onChange={(e) =>
-                            dispatch(setCurrency(e.target.value as "MDL" | "USD" | "EUR"))
-                        }
-                    >
-                        <option value="MDL">MDL</option>
-                        <option value="USD">USD</option>
-                        <option value="EUR">EUR</option>
-                    </select>
-                </div>
-
-                {/* <div className="flex items-center gap-3
-              rounded-lg
-              p-px
-              border
-              border-stone-400
-              hover:border-orange-300
-              hover:bg-orange-50/40">
-          <div
-            className="
-              flex
-              size-5
-              items-center
-              justify-center
-              rounded-xl
-              bg--colorAccent
-            "
-          >
-            <Globe className="size-5 text-colorAccent" />
-          </div>
-          <select className="text-md bg-transparent font-semibold text-stone-900"
-            value={i18n.language}
-            onChange={(e) => changeLang(e.target.value as "en" | "ru" | "ro")}
-          >
-            <option value="en">EN</option>
-            <option value="ru">RU</option>
-            <option value="ro">RO</option>
-          </select>
-        </div> */}
-                <div className="relative flex items-center gap-3 rounded-lg border border-stone-400 px-3 py-2 hover:border-orange-300 hover:bg-orange-50/40">
-                    <Globe className="size-5 text-colorAccent" />
-
-                    <span className="font-semibold">{i18n.language.toUpperCase()}</span>
-
-                    <select
-                        className="absolute inset-0 cursor-pointer opacity-0"
-                        value={i18n.language}
-                        onChange={(e) => changeLang(e.target.value as "en" | "ru" | "ro")}
-                    >
-                        <option value="en">EN</option>
-                        <option value="ru">RU</option>
-                        <option value="ro">RO</option>
-                    </select>
-                </div>
-            </div>
+    const selects = (
+        <div className="flex gap-2">
+            <PillSelect
+                Icon={Globe}
+                label={i18n.language.toUpperCase()}
+                value={i18n.language}
+                options={["en", "ru", "ro"]}
+                onChange={(v) => changeLang(v as Lang)}
+            />
+            <PillSelect
+                Icon={Banknote}
+                label={currency.toUpperCase()}
+                value={currency}
+                options={["MDL", "USD", "EUR"]}
+                onChange={(v) => dispatch(setCurrency(v as Currency))}
+            />
         </div>
+    );
+
+    return (
+        <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur">
+            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+                <Logo />
+
+                <div className="hidden items-center md:flex">
+                    <nav className="flex items-center gap-7">{links}</nav>
+                    <div className="mx-5 h-5 w-px bg-stone-300" />
+                    {selects}
+                </div>
+
+                <button
+                    type="button"
+                    className="flex size-9 items-center justify-center rounded-md text-ink md:hidden"
+                    aria-label="Menu"
+                    aria-expanded={open}
+                    onClick={() => setOpen((v) => !v)}
+                >
+                    {open ? <X className="size-5" /> : <Menu className="size-5" />}
+                </button>
+            </div>
+
+            {open && (
+                <div className="border-t border-stone-200 px-4 pb-5 pt-4 md:hidden">
+                    <nav className="flex flex-col gap-4">{links}</nav>
+                    <div className="mt-5">{selects}</div>
+                </div>
+            )}
+        </header>
     );
 };

@@ -28,5 +28,172 @@
     "price_per_day": "Price per day",
     "days_range": "Days Range",
     "included": "included",
-    "day": "day"
+    "day": "day",
+    "landing": {
+        "brand": "CatSputnik",
+        "nav": {
+            "services": "Services",
+            "how": "How it works",
+            "reviews": "Reviews",
+            "contacts": "Contacts"
+        },
+        "hero": {
+            "title_1": "CatSputnik — your peace of mind",
+            "title_2": "while you're away!",
+            "subtitle": "Trust your pet's care to professional cat sitters while you travel. We'll do everything to make your cat feel at home!",
+            "cta": "Send a request"
+        },
+        "services": {
+            "title": "Our services",
+            "feeding": {
+                "title": "Feeding and care",
+                "text": "Fresh food, a clean litter box and lots of affection every day"
+            },
+            "games": {
+                "title": "Games and fun",
+                "text": "Active play and company so your cat never gets bored"
+            },
+            "reports": {
+                "title": "Photo and video reports",
+                "text": "Daily photos and videos of your pet straight to your messenger"
+            },
+            "vet": {
+                "title": "Veterinary care",
+                "text": "We keep an eye on health and take your cat to the vet if needed"
+            }
+        },
+        "how": {
+            "title": "How it works",
+            "subtitle": "Three simple steps to peace of mind about your pet",
+            "step1": {
+                "title": "Send a request",
+                "text": "Fill in the form on the site or call us. Tell us about your cat, its habits and quirks."
+            },
+            "step2": {
+                "title": "Meet your sitter",
+                "text": "We'll match you with the perfect cat sitter and arrange a meeting so both you and your cat feel at ease."
+            },
+            "step3": {
+                "title": "Care and reports",
+                "text": "The sitter looks after your pet and sends daily photo and video reports. You're always in touch!"
+            }
+        },
+        "reviews": {
+            "title": "What our clients say",
+            "subtitle": "Hundreds of happy cat owners trust us",
+            "r1": {
+                "name": "Anna K.",
+                "text": "We went on a two-week vacation and didn't worry at all! The sitter sent photos every day and our Barsik was happy. Highly recommend!"
+            },
+            "r2": {
+                "name": "Mikhail S.",
+                "text": "Great service! The sitter found a way to our fussy cat Persik. Now it's only CatSputnik — no other options."
+            },
+            "r3": {
+                "name": "Elena V.",
+                "text": "Professional approach and attention to detail. Our cat Musya even missed the sitter when we came back! Thank you so much!"
+            }
+        },
+        "cta": {
+            "title": "Ready to trust us with your cat?",
+            "subtitle": "Send a request now and get a free consultation. The first sitter visit is on us!",
+            "request": "Send a request",
+            "call": "Call us",
+            "verified": "Verified sitters",
+            "available": "Available 24/7",
+            "city": "All over the city"
+        },
+        "footer": {
+            "tagline": "Caring for your cat when you're not around",
+            "services": "Services",
+            "company": "Company",
+            "contacts": "Contacts",
+            "about": "About us",
+            "sitters": "Our sitters",
+            "city": "Chișinău, Moldova",
+            "rights": "All rights reserved.",
+            "privacy": "Privacy policy",
+            "terms": "Terms of use"
+        }
+    },
+    "about": {
+        "nav": "About",
+        "eyebrow": "About us",
+        "title": "A small team with a big goal",
+        "lead": "There are four of us, and we live in Chișinău. We want cat sitting to become as familiar and trusted a service as a dog hotel, so that every cat owner can leave with peace of mind, knowing their pet is in good hands.",
+        "facts": {
+            "team": {
+                "value": "4",
+                "label": "people on the team"
+            },
+            "city": {
+                "value": "Chișinău",
+                "label": "we cover the whole city"
+            },
+            "home": {
+                "value": "At home",
+                "label": "your cat stays in familiar surroundings"
+            }
+        },
+        "why": {
+            "title": "Why we started",
+            "p1": "There are plenty of hotels and boarding options for dogs. But there's practically no one to look after a cat safely.",
+            "p2": "Most often the only option is a mixed hotel where dogs and cats live side by side. For a cat that's almost always stressful: strange smells, barking, an unfamiliar space. We've heard too many sad stories of cats running away or getting badly injured.",
+            "p3": "We believe it shouldn't be this way. A cat is a home animal in the truest sense: it's best off at home. So we come to your cat instead of taking it away."
+        },
+        "values": {
+            "title": "What we care about",
+            "subtitle": "Every visit is built around four simple things",
+            "health": {
+                "title": "Health",
+                "text": "We watch appetite, water, the litter box and overall wellbeing. We notice changes, tell you right away, and take your cat to the vet if needed."
+            },
+            "safety": {
+                "title": "Safety",
+                "text": "Your cat stays home, with no contact with other animals. We check windows and doors so no one escapes."
+            },
+            "comfort": {
+                "title": "Emotional comfort",
+                "text": "No moving and no strange smells. We respect your cat's character: we play with the social ones and give shy ones time to warm up."
+            },
+            "routine": {
+                "title": "Familiar routine",
+                "text": "We feed on your schedule, with the same food and the same bowls. For your cat everything stays the same, just with a different person around."
+            }
+        },
+        "location": {
+            "title": "We're in Chișinău",
+            "text": "We work in Chișinău, Moldova, and come to your home in any part of the city."
+        }
+    },
+    "requestForm": {
+        "title": "Send a request",
+        "subtitle": "Fill in the form and we'll get in touch to discuss the details and match you with a cat sitter.",
+        "name": "Name",
+        "name_ph": "What should we call you",
+        "phone": "Phone number",
+        "phone_ph": "+373 69 000 000",
+        "other": "Other way to reach you",
+        "optional": "optional",
+        "methods": {
+            "email": "Email",
+            "telegram": "Telegram",
+            "whatsapp": "WhatsApp",
+            "viber": "Viber"
+        },
+        "other_ph": {
+            "email": "name@example.com",
+            "telegram": "@username",
+            "whatsapp": "+373 69 000 000",
+            "viber": "+373 69 000 000"
+        },
+        "comment": "What should we know in advance",
+        "comment_ph": "How many cats, their age, the dates you're away, any character or health quirks…",
+        "submit": "Send request",
+        "sending": "Sending…",
+        "error": "Couldn't send your request. Please try again or give us a call.",
+        "success_title": "Thank you!",
+        "success_text": "We've received your request and will contact you soon.",
+        "close": "Close"
+    }
 }
