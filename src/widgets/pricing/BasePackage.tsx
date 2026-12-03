@@ -23,8 +23,8 @@ export const BasePackage = () => {
     const dispatch = useDispatch();
 
     return (
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-            <div className="flex items-center justify-between">
+        <div className="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 className="text-xl font-semibold text-stone-900">
                         {t("selected_package")}
@@ -52,17 +52,17 @@ export const BasePackage = () => {
                     return (
                         <div
                             key={item}
-                            className="flex items-center justify-between border-b border-stone-100 pb-4 last:border-none last:pb-0"
+                            className="flex items-center justify-between gap-3 border-b border-stone-100 pb-4 last:border-none last:pb-0"
                         >
-                            <div className="flex items-center gap-4">
-                                <div className="flex size-8 items-center justify-center rounded-md bg-orange-50">
+                            <div className="flex min-w-0 items-center gap-4">
+                                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-orange-50">
                                     <Icon className="size-5 text-colorAccent" />
                                 </div>
 
                                 <span className="text-[16px] text-stone-800">{t(item)}</span>
                             </div>
 
-                            <span className="text-sm text-stone-400">{t("included")}</span>
+                            <span className="shrink-0 text-sm text-stone-400">{t("included")}</span>
                         </div>
                     );
                 })}
@@ -71,7 +71,7 @@ export const BasePackage = () => {
                 {selectedExtras.map((service) => (
                     <div
                         key={service.id}
-                        className="group flex cursor-pointer items-center justify-between rounded-md border border-orange-100 bg-orange-50/50 p-2 transition hover:bg-orange-50"
+                        className="group flex cursor-pointer items-center justify-between gap-3 rounded-md border border-orange-100 bg-orange-50/50 p-2 transition hover:bg-orange-50"
                         onClick={() => dispatch(removeService(service.id))}
                     >
                         <div className="flex items-center gap-4">
@@ -84,7 +84,7 @@ export const BasePackage = () => {
                             </div>
                         </div>
 
-                        <div className="flex items-baseline gap-1">
+                        <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap">
                             <span className="text-md font-semibold text-colorAccent">
                                 +
                                 {formatCurrency(

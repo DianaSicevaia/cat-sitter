@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import { scrollToSection } from "../../shared/lib/scrollToSection";
 import { Hero } from "../../widgets/landing/Hero";
 import { Services } from "../../widgets/landing/Services";
 import { HowItWorks } from "../../widgets/landing/HowItWorks";
@@ -12,7 +13,7 @@ export const Home = () => {
     // react-router doesn't scroll to hash when changing pages, so we need to do it manually
     useEffect(() => {
         if (!hash) return;
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+        scrollToSection(hash.slice(1));
     }, [hash]);
 
     return (

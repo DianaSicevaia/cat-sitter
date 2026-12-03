@@ -31,8 +31,8 @@ export const DaysSelector = () => {
     };
 
     return (
-        <div className="flex flex-col gap-4">
-            <div className="w-full rounded-2xl border bg-white shadow-md">
+        <div className="flex w-full flex-col gap-4 sm:flex-row lg:w-auto lg:flex-col">
+            <div className="flex w-full justify-center rounded-2xl border bg-white shadow-md sm:w-auto lg:w-full">
                 <Calendar
                     mode="range"
                     selected={selected}
@@ -42,7 +42,7 @@ export const DaysSelector = () => {
                 />
             </div>
 
-            <div className="w-full rounded-2xl border bg-white p-5 shadow-md">
+            <div className="w-full rounded-2xl border bg-white p-5 shadow-md sm:flex-1 sm:self-start lg:flex-none lg:self-auto">
                 <div className="space-y-3">
                     <p className="text-sm font-medium">{t("number_of_days")}</p>
 

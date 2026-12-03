@@ -5,14 +5,14 @@ import { Summary } from "../../widgets/pricing/Summary";
 
 export const Pricing = () => {
     return (
-        <div className="flex items-start gap-10 p-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:p-8 lg:flex-row lg:items-start lg:gap-10">
             {/* LEFT COLUMN */}
             <DaysSelector />
 
             {/* RIGHT CONTENT */}
-            <div className="flex-1">
+            <div className="w-full min-w-0 flex-1">
                 {/* TOP GRID */}
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     <BasePackage />
 
                     <ExtraServices />

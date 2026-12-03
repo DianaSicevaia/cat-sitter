@@ -23,7 +23,7 @@ export const RequestFormModal = () => {
     const [method, setMethod] = useState<ContactMethod>("telegram");
     const [status, setStatus] = useState<Status>("idle");
 
-    // Синхронизируем нативный <dialog> с состоянием в сторе
+    // Open/close dialog when open state changes
     useEffect(() => {
         const dialog = dialogRef.current;
         if (!dialog) return;
@@ -33,7 +33,7 @@ export const RequestFormModal = () => {
 
     const close = () => dispatch(closeRequestForm());
 
-    // Срабатывает и на Esc, и на dialog.close() — сбрасываем форму к началу
+    // Reset status when closing the dialog
     const handleClose = () => {
         close();
         setStatus("idle");
@@ -64,7 +64,7 @@ export const RequestFormModal = () => {
         <dialog
             ref={dialogRef}
             onClose={handleClose}
-            // клик по подложке (вне контента) закрывает попап
+            // Close when clicking outside the dialog
             onClick={(e) => e.target === e.currentTarget && close()}
             aria-labelledby="request-form-title"
             className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-cream p-0 text-left shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"

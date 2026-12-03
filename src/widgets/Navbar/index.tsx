@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { Banknote, ChevronDown, Globe, Menu, X } from "lucide-react";
 import { setCurrency } from "../../store/slices/currencySlice";
 import { saveLanguage } from "../../shared/lib/localStorage";
 import { Logo } from "../../shared/ui/Logo";
+import { scrollToSection } from "../../shared/lib/scrollToSection";
 import type { RootState } from "../../store";
 import type { LucideIcon } from "lucide-react";
 
@@ -46,6 +47,7 @@ export const Navbar = () => {
     const { i18n, t } = useTranslation();
     const currency = useSelector((state: RootState) => state.currency.current);
     const [open, setOpen] = useState(false);
+    const { pathname } = useLocation();
 
     const changeLang = (lng: Lang) => {
         i18n.changeLanguage(lng);
@@ -61,7 +63,10 @@ export const Navbar = () => {
                     key={section}
                     to={{ pathname: "/", hash: `#${section}` }}
                     className={linkClass}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                        setOpen(false);
+                        if (pathname === "/") scrollToSection(section);
+                    }}
                 >
                     {t(`landing.nav.${section}`)}
                 </Link>
@@ -107,7 +112,7 @@ export const Navbar = () => {
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
                 <Logo />
 
-                <div className="hidden items-center md:flex">
+                <div className="hidden items-center min-[960px]:flex">
                     <nav className="flex items-center gap-7">{links}</nav>
                     <div className="mx-5 h-5 w-px bg-stone-300" />
                     {selects}
@@ -115,7 +120,7 @@ export const Navbar = () => {
 
                 <button
                     type="button"
-                    className="flex size-9 items-center justify-center rounded-md text-ink md:hidden"
+                    className="flex size-9 items-center justify-center rounded-md text-ink min-[960px]:hidden"
                     aria-label="Menu"
                     aria-expanded={open}
                     onClick={() => setOpen((v) => !v)}
@@ -125,7 +130,7 @@ export const Navbar = () => {
             </div>
 
             {open && (
-                <div className="border-t border-stone-200 px-4 pb-5 pt-4 md:hidden">
+                <div className="border-t border-stone-200 px-4 pb-5 pt-4 min-[960px]:hidden">
                     <nav className="flex flex-col gap-4">{links}</nav>
                     <div className="mt-5">{selects}</div>
                 </div>

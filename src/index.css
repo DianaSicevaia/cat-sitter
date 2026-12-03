@@ -94,3 +94,9 @@ body {
 body:has(dialog[open]) {
     overflow: hidden;
 }
+
+/* clip for horizontal overflow, not using hidden to avoid breaking sticky headers */
+html,
+body {
+    overflow-x: clip;
+}

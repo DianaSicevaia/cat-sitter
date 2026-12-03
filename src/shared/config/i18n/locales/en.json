@@ -195,5 +195,6 @@
         "success_title": "Thank you!",
         "success_text": "We've received your request and will contact you soon.",
         "close": "Close"
-    }
+    },
+    "back_to_top": "Back to top"
 }

@@ -19,7 +19,7 @@ export const ExtraServices = () => {
     );
 
     return (
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div className="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6">
             {/* Header */}
             <div className="flex items-center gap-3">
                 <div className="flex size-8 items-center justify-center rounded-md bg-stone-100">
@@ -41,10 +41,10 @@ export const ExtraServices = () => {
                         <button
                             key={service.id}
                             onClick={() => dispatch(addService(service))}
-                            className="group flex w-full items-center justify-between rounded-2xl border border-stone-200 px-4 py-3 text-left transition hover:border-orange-200 hover:bg-orange-50/40"
+                            className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-stone-200 px-4 py-3 text-left transition hover:border-orange-200 hover:bg-orange-50/40"
                         >
-                            <div className="flex items-center gap-4">
-                                <div className="flex size-8 items-center justify-center rounded-md bg-stone-100 transition group-hover:bg-white">
+                            <div className="flex min-w-0 items-center gap-4">
+                                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-stone-100 transition group-hover:bg-white">
                                     <HeartPlus className="size-5 text-stone-500" />
                                 </div>
 
@@ -53,7 +53,7 @@ export const ExtraServices = () => {
                                 </span>
                             </div>
 
-                            <span className="text-[16px] text-stone-500">
+                            <span className="shrink-0 whitespace-nowrap text-[16px] text-stone-500">
                                 +
                                 {formatCurrency(
                                     convertPrice(service.price, rate),

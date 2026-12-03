@@ -14,7 +14,7 @@ export const Summary = () => {
     const total = totalMDL * rate;
 
     return (
-        <div className="border--colorAccent rounded-3xl border-2 bg-white pb-6 pl-32 pr-32 pt-6 shadow-sm">
+        <div className="border--colorAccent rounded-3xl border-2 bg-white px-4 py-6 shadow-sm sm:px-8 xl:px-16">
             {/* Header */}
             <div className="flex items-center gap-3">
                 <div className="bg--colorAccent flex size-10 items-center justify-center rounded-xl">
@@ -28,10 +28,10 @@ export const Summary = () => {
             <div className="my-5 h-px bg-stone-200" />
 
             {/* Base package */}
-            <div className="flex items-center justify-between py-3">
+            <div className="flex items-center justify-between gap-3 py-3">
                 <span className="text-[17px] text-stone-800">{t("base_package")}</span>
 
-                <span className="font-medium text-stone-900">
+                <span className="shrink-0 whitespace-nowrap font-medium text-stone-900">
                     {formatCurrency(convertPrice(BASE_PRICE, rate), currency.current)}/{t("day")}
                 </span>
             </div>
@@ -40,11 +40,11 @@ export const Summary = () => {
             {selectedExtras.map((service) => (
                 <div
                     key={service.id}
-                    className="flex items-center justify-between border-t border-stone-100 py-3"
+                    className="flex items-center justify-between gap-3 border-t border-stone-100 py-3"
                 >
                     <span className="text-[16px] text-stone-700">+ {t(service.name)}</span>
 
-                    <span className="font-medium text-stone-700">
+                    <span className="shrink-0 whitespace-nowrap font-medium text-stone-700">
                         +{formatCurrency(convertPrice(service.price, rate), currency.current)}/
                         {t("day")}
                     </span>
@@ -55,7 +55,7 @@ export const Summary = () => {
             <div className="my-2 h-px bg-colorAccent" />
 
             {/* Price per day */}
-            <div className="flex items-center justify-between py-3">
+            <div className="flex items-center justify-between gap-3 py-3">
                 <span className="font-semibold text-stone-900">{t("price_per_day")}</span>
 
                 <span className="font-semibold text-colorAccent">
@@ -64,14 +64,14 @@ export const Summary = () => {
             </div>
 
             {/* Days */}
-            <div className="flex items-center justify-between py-3">
+            <div className="flex items-center justify-between gap-3 py-3">
                 <span className="text-stone-700">{t("number_of_days")}</span>
 
                 <span className="font-semibold text-stone-900">× {days}</span>
             </div>
 
             {/* Total */}
-            <div className="mt-5 flex items-end justify-between">
+            <div className="mt-5 flex items-end justify-between gap-3">
                 <span className="text-lg font-bold text-stone-900">{t("total")}:</span>
 
                 <span className="text-lg font-bold tracking-tight text-colorAccent">
