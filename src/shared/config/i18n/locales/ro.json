@@ -196,5 +196,19 @@
         "success_text": "Am primit cererea ta și te vom contacta în curând.",
         "close": "Închide"
     },
-    "back_to_top": "Sus"
+    "back_to_top": "Sus",
+    "seo": {
+        "home": {
+            "title": "CatSputnik — pet-sitter pentru pisici în Chișinău | Îngrijire la domiciliu",
+            "description": "Pet-sitter pentru pisici în Chișinău: hrănire, îngrijire, joacă și rapoarte foto și video zilnice cât ești plecat. Pisica rămâne acasă — fără stres și fără alte animale."
+        },
+        "about": {
+            "title": "Despre noi — CatSputnik, pet-sitter pentru pisici în Chișinău",
+            "description": "O echipă mică de patru oameni din Chișinău. Îngrijire sigură a pisicilor acasă, în locul hotelurilor mixte pentru câini și pisici."
+        },
+        "pricing": {
+            "title": "Prețuri pet-sitting pentru pisici în Chișinău — CatSputnik",
+            "description": "Calculează costul îngrijirii pisicii: pachetul de bază și servicii suplimentare. Prețuri în MDL, USD și EUR."
+        }
+    }
 }

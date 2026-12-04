@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CallToAction } from "../../widgets/landing/CallToAction";
 import { CatIllustration } from "../../shared/ui/CatIllustration";
 import { SectionHeading } from "../../shared/ui/SectionHeading";
+import { usePageMeta } from "../../shared/hooks/usePageMeta";
 
 const FACTS = ["team", "city", "home"] as const;
 
@@ -17,6 +18,7 @@ const cardClass = "rounded-xl bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
 
 export const About = () => {
     const { t } = useTranslation();
+    usePageMeta(t("seo.about.title"), t("seo.about.description"));
 
     return (
         <main>
@@ -46,7 +48,7 @@ export const About = () => {
                 </dl>
             </section>
 
-            {/* Почему мы это начали */}
+            {/* Why We Started */}
             <section className="bg-white px-4 py-20 md:py-24">
                 <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
                     <CatIllustration className="mx-auto w-48 text-[#CD8B67] md:w-full md:max-w-xs" />

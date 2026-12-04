@@ -196,5 +196,19 @@
         "success_text": "We've received your request and will contact you soon.",
         "close": "Close"
     },
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "seo": {
+        "home": {
+            "title": "CatSputnik — cat sitter in Chișinău | In-home cat care",
+            "description": "Cat sitting in Chișinău: feeding, care, play and daily photo and video reports while you are away. Your cat stays at home — no stress, no other animals."
+        },
+        "about": {
+            "title": "About us — CatSputnik, cat sitter in Chișinău",
+            "description": "A small team of four in Chișinău. Safe in-home cat care instead of stressful mixed dog-and-cat hotels."
+        },
+        "pricing": {
+            "title": "Cat sitting prices in Chișinău — CatSputnik",
+            "description": "Calculate the cost of cat sitting: base package and extra services. Prices in MDL, USD and EUR."
+        }
+    }
 }

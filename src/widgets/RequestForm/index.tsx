@@ -52,6 +52,7 @@ export const RequestFormModal = () => {
                 contactMethod: method,
                 contactValue: String(data.get("contactValue")).trim(),
                 comment: String(data.get("comment")).trim(),
+                website: String(data.get("website") ?? ""),
             });
             form.reset();
             setStatus("success");
@@ -115,6 +116,15 @@ export const RequestFormModal = () => {
                         </p>
 
                         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                            {/* trap for spam bots: hidden from users and screen readers */}
+                            <input
+                                type="text"
+                                name="website"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="absolute -left-[9999px] h-px w-px opacity-0"
+                            />
                             <div>
                                 <label htmlFor="rf-name" className={labelClass}>
                                     {t("requestForm.name")}{" "}

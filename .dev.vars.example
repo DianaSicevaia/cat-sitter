@@ -1,0 +1,4 @@
+# Copy into .dev.vars (do not commit) for local deploy: npx wrangler pages dev
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
+REQUEST_EMAIL_TO=catsputnikchisinau@gmail.com
+REQUEST_EMAIL_FROM=CatSputnik <onboarding@resend.dev>

@@ -18,4 +18,9 @@ i18n.use(initReactI18next).init({
     interpolation: { escapeValue: false },
 });
 
+// <html lang> should match the content language — this is taken into account by search engines and screen readers
+const syncHtmlLang = (lng: string) => document.documentElement.setAttribute("lang", lng);
+syncHtmlLang(i18n.language);
+i18n.on("languageChanged", syncHtmlLang);
+
 export default i18n;

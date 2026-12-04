@@ -2,8 +2,13 @@ import { BasePackage } from "../../widgets/pricing/BasePackage";
 import { DaysSelector } from "../../widgets/pricing/DaysSelector";
 import { ExtraServices } from "../../widgets/pricing/ExtraServices";
 import { Summary } from "../../widgets/pricing/Summary";
+import { useTranslation } from "react-i18next";
+import { usePageMeta } from "../../shared/hooks/usePageMeta";
 
 export const Pricing = () => {
+    const { t } = useTranslation();
+    usePageMeta(t("seo.pricing.title"), t("seo.pricing.description"));
+
     return (
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:p-8 lg:flex-row lg:items-start lg:gap-10">
             {/* LEFT COLUMN */}
