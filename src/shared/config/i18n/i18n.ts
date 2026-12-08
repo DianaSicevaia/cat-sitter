@@ -4,8 +4,26 @@ import en from "./locales/en.json";
 import ru from "./locales/ru.json";
 import ro from "./locales/ro.json";
 import { loadLanguage } from "../../lib/localStorage";
+import { DEFAULT_LANG, isLang, langFromPath, localizePath, stripLang } from "../languages";
 
-const savedLang = loadLanguage();
+/**
+ * The language is determined by the URL (/ro/..., /en/..., without prefix — ru).
+ * Exception: if a person has already chosen a language before and opened a link without prefix,
+ * we take them to their version — /about → /ro/about.
+ */
+const resolveInitialLang = () => {
+    const { pathname, search, hash } = window.location;
+    const urlLang = langFromPath(pathname);
+    const saved = loadLanguage();
+    const hasPrefix = urlLang !== DEFAULT_LANG;
+
+    if (!hasPrefix && saved && isLang(saved) && saved !== DEFAULT_LANG) {
+        const target = localizePath(stripLang(pathname), saved);
+        window.history.replaceState(null, "", target + search + hash);
+        return saved;
+    }
+    return urlLang;
+};
 
 i18n.use(initReactI18next).init({
     resources: {
@@ -13,8 +31,8 @@ i18n.use(initReactI18next).init({
         ru: { translation: ru },
         ro: { translation: ro },
     },
-    lng: savedLang || "en",
-    fallbackLng: "en",
+    lng: resolveInitialLang(),
+    fallbackLng: DEFAULT_LANG,
     interpolation: { escapeValue: false },
 });
 

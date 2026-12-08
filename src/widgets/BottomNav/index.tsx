@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import { LayoutGrid, Phone, Route, Tag, type LucideIcon } from "lucide-react";
 import { scrollToSection } from "../../shared/lib/scrollToSection";
+import { useBasePath, useLocalize } from "../../shared/hooks/useLang";
 
 type Item =
     | { key: string; label: string; Icon: LucideIcon; section: string }
@@ -10,7 +11,8 @@ type Item =
 /** Bottom navigation bar for mobile views */
 export const BottomNav = () => {
     const { t } = useTranslation();
-    const { pathname } = useLocation();
+    const pathname = useBasePath();
+    const localize = useLocalize();
 
     const items: Item[] = [
         {
@@ -42,8 +44,8 @@ export const BottomNav = () => {
                             key={item.key}
                             to={
                                 "path" in item
-                                    ? item.path
-                                    : { pathname: "/", hash: `#${item.section}` }
+                                    ? localize(item.path)
+                                    : { pathname: localize("/"), hash: `#${item.section}` }
                             }
                             onClick={() => {
                                 if ("section" in item && pathname === "/")

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink, useLocation } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { Banknote, ChevronDown, Globe, Menu, X } from "lucide-react";
 import { setCurrency } from "../../store/slices/currencySlice";
 import { saveLanguage } from "../../shared/lib/localStorage";
@@ -9,8 +9,9 @@ import { Logo } from "../../shared/ui/Logo";
 import { scrollToSection } from "../../shared/lib/scrollToSection";
 import type { RootState } from "../../store";
 import type { LucideIcon } from "lucide-react";
+import { LANGS, localizePath, stripLang, type Lang } from "../../shared/config/languages";
+import { useLocalize } from "../../shared/hooks/useLang";
 
-type Lang = "en" | "ru" | "ro";
 type Currency = "MDL" | "USD" | "EUR";
 
 const SECTIONS = ["services", "how", "reviews", "contacts"] as const;
@@ -47,11 +48,16 @@ export const Navbar = () => {
     const { i18n, t } = useTranslation();
     const currency = useSelector((state: RootState) => state.currency.current);
     const [open, setOpen] = useState(false);
-    const { pathname } = useLocation();
+    const { pathname, hash } = useLocation();
+    const navigate = useNavigate();
+    const localize = useLocalize();
+    const basePath = stripLang(pathname);
 
+    // switching the language = going to the same page with a different prefix (/about → /ro/about),
+    // App will catch the URL change and switch i18n
     const changeLang = (lng: Lang) => {
-        i18n.changeLanguage(lng);
         saveLanguage(lng);
+        navigate({ pathname: localizePath(basePath, lng), hash });
     };
 
     const linkClass = "text-sm text-ink transition hover:text-colorAccent";
@@ -61,25 +67,25 @@ export const Navbar = () => {
             {SECTIONS.map((section) => (
                 <Link
                     key={section}
-                    to={{ pathname: "/", hash: `#${section}` }}
+                    to={{ pathname: localize("/"), hash: `#${section}` }}
                     className={linkClass}
                     onClick={() => {
                         setOpen(false);
-                        if (pathname === "/") scrollToSection(section);
+                        if (basePath === "/") scrollToSection(section);
                     }}
                 >
                     {t(`landing.nav.${section}`)}
                 </Link>
             ))}
             <NavLink
-                to="/about"
+                to={localize("/about")}
                 className={({ isActive }) => `${linkClass} ${isActive ? "text-colorAccent" : ""}`}
                 onClick={() => setOpen(false)}
             >
                 {t("about.nav")}
             </NavLink>
             <NavLink
-                to="/pricing"
+                to={localize("/pricing")}
                 className={({ isActive }) => `${linkClass} ${isActive ? "text-colorAccent" : ""}`}
                 onClick={() => setOpen(false)}
             >
@@ -94,7 +100,7 @@ export const Navbar = () => {
                 Icon={Globe}
                 label={i18n.language.toUpperCase()}
                 value={i18n.language}
-                options={["en", "ru", "ro"]}
+                options={LANGS}
                 onChange={(v) => changeLang(v as Lang)}
             />
             <PillSelect

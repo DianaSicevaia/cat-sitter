@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { CONTACTS } from "../../shared/config/contacts";
 import { Logo } from "../../shared/ui/Logo";
+import { useLocalize } from "../../shared/hooks/useLang";
 
 const InstagramIcon = () => (
     <svg
@@ -34,6 +35,7 @@ const headingClass = "text-sm font-semibold text-white";
 
 export const Footer = () => {
     const { t } = useTranslation();
+    const localize = useLocalize();
 
     return (
         <footer className="bg-ink px-4 pb-8 pt-14 text-white">
@@ -67,7 +69,7 @@ export const Footer = () => {
                             {SERVICE_KEYS.map((key) => (
                                 <li key={key}>
                                     <Link
-                                        to={{ pathname: "/", hash: "#services" }}
+                                        to={{ pathname: localize("/"), hash: "#services" }}
                                         className={linkClass}
                                     >
                                         {t(`landing.services.${key}.title`)}
@@ -82,7 +84,7 @@ export const Footer = () => {
                         <ul className="mt-4 space-y-3">
                             {COMPANY_LINKS.map(({ key, to }) => (
                                 <li key={key}>
-                                    <Link to={to} className={linkClass}>
+                                    <Link to={localize(to)} className={linkClass}>
                                         {t(`landing.footer.${key}`)}
                                     </Link>
                                 </li>
