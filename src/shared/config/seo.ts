@@ -18,3 +18,10 @@ export const alternateLinks = (path: string) => [
     ...LANGS.map((lang) => ({ hreflang: lang as string, href: absoluteUrl(path, lang) })),
     { hreflang: "x-default", href: absoluteUrl(path, DEFAULT_LANG) },
 ];
+
+/** Preview image for messengers (1200×630, files in public/). The text is drawn in pixels, so each language has its own. */
+export const OG_IMAGES: Record<Lang, string> = {
+    ru: "/og-image.png",
+    ro: "/og-image-ro.png",
+    en: "/og-image-en.png",
+};

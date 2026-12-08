@@ -20,6 +20,7 @@ import en from "../src/shared/config/i18n/locales/en.json";
 import { SITE_URL } from "../src/shared/config/site";
 import { LANGS, langFromPath, stripLang, type Lang } from "../src/shared/config/languages";
 import {
+    OG_IMAGES,
     OG_LOCALES,
     SEO_PAGES,
     absoluteUrl,
@@ -38,7 +39,7 @@ const renderHead = (lang: Lang, page: (typeof SEO_PAGES)[number]) => {
     const { title, description } = t.seo[page.key as SeoPageKey];
     const brand = t.landing.brand;
     const url = absoluteUrl(page.path, lang);
-    const image = `${SITE_URL}/og-image.png`;
+    const image = `${SITE_URL}${OG_IMAGES[lang]}`;
 
     const jsonLd = {
         "@context": "https://schema.org",
